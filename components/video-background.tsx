@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useSyncExternalStore } from "react"
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)"
 
@@ -22,10 +22,10 @@ function playVideo(video: HTMLVideoElement) {
   if (!video.getAttribute("src")) {
     video.src = "/videos/6286095-background-1080.mp4"
   }
+
   void video.play().catch((error: unknown) => {
     if (error instanceof DOMException && error.name === "NotAllowedError") return
     if (error instanceof DOMException && error.name === "AbortError" && video.paused) return
-    console.error("No se pudo reproducir el vídeo de fondo.", error)
   })
 }
 
@@ -36,14 +36,12 @@ export function VideoBackground() {
     prefersReducedMotion,
     getServerReducedMotion
   )
-  const [userChoice, setUserChoice] = useState<boolean | null>(null)
-  const shouldPlay = userChoice ?? !reducedMotion
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
 
-    if (!shouldPlay) {
+    if (reducedMotion) {
       video.pause()
       return
     }
@@ -54,6 +52,7 @@ export function VideoBackground() {
         if (video.paused) playVideo(video)
         return
       }
+
       timeoutId = window.setTimeout(() => {
         playVideo(video)
       }, 2000)
@@ -69,20 +68,19 @@ export function VideoBackground() {
       window.removeEventListener("load", startVideo)
       if (timeoutId !== undefined) window.clearTimeout(timeoutId)
     }
-  }, [shouldPlay])
+  }, [reducedMotion])
 
   return (
-    <>
-      <video
-        ref={videoRef}
-        muted
-        loop
-        playsInline
-        preload="none"
-        poster="/images/images.jpeg"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      />
-    </>
+    <video
+      ref={videoRef}
+      muted
+      loop
+      playsInline
+      preload="none"
+      poster="/images/images.jpeg"
+      aria-hidden="true"
+      disablePictureInPicture
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+    />
   )
 }
