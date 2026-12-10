@@ -1,58 +1,36 @@
-import Image from "next/image"
-
 export default function Page() {
+  const tileClass = "relative m-[50px] h-[50vh] min-w-0 bg-[length:200%_200%] bg-no-repeat"
+
   return (
     <main>
       <header className="w-full p-6">
         <h1 className="text-center text-[55px] font-medium">Tu Dieta</h1>
       </header>
       <div className="relative grid grid-cols-1 overflow-hidden px-6 md:grid-cols-2">
-        <div className="relative m-[50px] h-[50vh] min-w-0">
-          <Image
-            src="/images/diet-food-PUD4BCL.webp"
-            alt="Plato de pollo con quinoa y verduras"
-            width={4000}
-            height={2733}
-            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
-            quality={50}
-            loading="eager"
-            fetchPriority="high"
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <div className="relative m-[50px] h-[50vh] min-w-0">
-          <Image
-            src="/images/pexels-jonathanborba-35247175.webp"
-            alt="Imagen de alimentos saludables"
-            width={5464}
-            height={8192}
-            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <div className="relative m-[50px] h-[50vh] min-w-0">
-          <Image
-            src="/images/images.jpeg"
-            alt="Variedad de alimentos, como frutas, verduras, carnes y lácteos"
-            width={482}
-            height={414}
-            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <div className="relative m-[50px] h-[50vh] min-w-0">
-          <Image
-            src="/images/istockphoto-1425232352-1024x1024.jpg"
-            alt="Alimentos saludables"
-            width={1024}
-            height={1024}
-            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        </div>
+        <div
+          role="img"
+          aria-label="Plato de pollo con quinoa y verduras"
+          style={{ backgroundImage: "url('/images/diet-sprite.webp')" }}
+          className={`${tileClass} bg-[position:0_0]`}
+        />
+        <div
+          role="img"
+          aria-label="Imagen de alimentos saludables"
+          style={{ backgroundImage: "url('/images/diet-sprite.webp')" }}
+          className={`${tileClass} bg-[position:100%_0]`}
+        />
+        <div
+          role="img"
+          aria-label="Variedad de alimentos, como frutas, verduras, carnes y lácteos"
+          style={{ backgroundImage: "url('/images/diet-sprite.webp')" }}
+          className={`${tileClass} bg-[position:0_100%]`}
+        />
+        <div
+          role="img"
+          aria-label="Alimentos saludables"
+          style={{ backgroundImage: "url('/images/diet-sprite.webp')" }}
+          className={`${tileClass} bg-[position:100%_100%]`}
+        />
       </div>
     </main>
   )
