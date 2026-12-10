@@ -34,6 +34,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning className="antialiased">
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/diet-sprite.webp"
+          fetchPriority="high"
+        />
+      </head>
       <body>{children}</body>
     </html>
   )
