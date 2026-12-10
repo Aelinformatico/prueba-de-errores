@@ -16,6 +16,7 @@ export default function Page() {
             width={4000}
             height={2733}
             sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
+            quality={50}
             loading="eager"
             fetchPriority="high"
             className="h-full w-full object-cover"
