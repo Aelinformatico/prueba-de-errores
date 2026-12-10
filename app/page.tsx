@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { VideoBackground } from "@/components/video-background"
 
 export default function Page() {
   return (
@@ -7,31 +8,26 @@ export default function Page() {
         <h1 className="text-center text-[55px] font-medium">Tu Dieta</h1>
       </header>
       <div className="relative grid grid-cols-1 overflow-hidden px-6 md:grid-cols-2">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        >
-          <source src="/videos/6286095-uhd_2160_3840_25fps.mp4" type="video/mp4" />
-        </video>
+        <VideoBackground />
         <div className="relative m-[50px] h-[50vh] min-w-0">
           <Image
-            src="/images/diet-food-PUD4BCL.jpg"
+            src="/images/diet-food-PUD4BCL.webp"
             alt="Plato de pollo con quinoa y verduras"
             width={4000}
             height={2733}
+            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
+            loading="eager"
+            fetchPriority="high"
             className="h-full w-full object-cover"
           />
         </div>
         <div className="relative m-[50px] h-[50vh] min-w-0">
           <Image
-            src="/images/pexels-jonathanborba-35247175.jpg"
+            src="/images/pexels-jonathanborba-35247175.webp"
             alt="Imagen de alimentos saludables"
             width={5464}
             height={8192}
+            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
             className="h-full w-full object-cover"
           />
         </div>
@@ -41,6 +37,7 @@ export default function Page() {
             alt="Variedad de alimentos, como frutas, verduras, carnes y lácteos"
             width={482}
             height={414}
+            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
             className="h-full w-full object-cover"
           />
         </div>
@@ -50,6 +47,7 @@ export default function Page() {
             alt="Alimentos saludables"
             width={1024}
             height={1024}
+            sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
             className="h-full w-full object-cover"
           />
         </div>
