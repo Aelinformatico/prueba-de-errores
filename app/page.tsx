@@ -10,8 +10,8 @@ export default function Page() {
         <div
           role="img"
           aria-label="Plato de pollo con quinoa y verduras"
-          style={{ backgroundImage: "url('/images/diet-sprite.webp')" }}
-          className={`${tileClass} bg-[position:0_0]`}
+          style={{ backgroundImage: "url('/images/diet-hero.webp')" }}
+          className="relative m-[50px] h-[50vh] min-w-0 bg-cover bg-center bg-no-repeat"
         />
         <div
           role="img"

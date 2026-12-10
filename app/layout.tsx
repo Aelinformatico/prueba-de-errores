@@ -38,7 +38,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/diet-sprite.webp"
+          href="/images/diet-hero.webp"
           fetchPriority="high"
         />
       </head>
