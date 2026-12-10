@@ -1,19 +1,59 @@
-import { Button } from "@/components/ui/button"
+import Image from "next/image"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <main>
+      <header className="w-full p-6">
+        <h1 className="text-center text-[55px] font-medium">Tu Dieta</h1>
+      </header>
+      <div className="relative grid grid-cols-1 overflow-hidden px-6 md:grid-cols-2">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        >
+          <source src="/videos/6286095-uhd_2160_3840_25fps.mp4" type="video/mp4" />
+        </video>
+        <div className="relative m-[50px] h-[50vh] min-w-0">
+          <Image
+            src="/images/diet-food-PUD4BCL.jpg"
+            alt="Plato de pollo con quinoa y verduras"
+            width={4000}
+            height={2733}
+            className="h-full w-full object-cover"
+          />
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
+        <div className="relative m-[50px] h-[50vh] min-w-0">
+          <Image
+            src="/images/pexels-jonathanborba-35247175.jpg"
+            alt="Imagen de alimentos saludables"
+            width={5464}
+            height={8192}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="relative m-[50px] h-[50vh] min-w-0">
+          <Image
+            src="/images/images.jpeg"
+            alt="Variedad de alimentos, como frutas, verduras, carnes y lácteos"
+            width={482}
+            height={414}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="relative m-[50px] h-[50vh] min-w-0">
+          <Image
+            src="/images/istockphoto-1425232352-1024x1024.jpg"
+            alt="Alimentos saludables"
+            width={1024}
+            height={1024}
+            className="h-full w-full object-cover"
+          />
         </div>
       </div>
-    </div>
+    </main>
   )
 }
