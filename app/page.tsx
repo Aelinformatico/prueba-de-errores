@@ -1,5 +1,4 @@
 import Image from "next/image"
-import { VideoBackground } from "@/components/video-background"
 
 export default function Page() {
   return (
@@ -8,7 +7,6 @@ export default function Page() {
         <h1 className="text-center text-[55px] font-medium">Tu Dieta</h1>
       </header>
       <div className="relative grid grid-cols-1 overflow-hidden px-6 md:grid-cols-2">
-        <VideoBackground />
         <div className="relative m-[50px] h-[50vh] min-w-0">
           <Image
             src="/images/diet-food-PUD4BCL.webp"
@@ -29,6 +27,7 @@ export default function Page() {
             width={5464}
             height={8192}
             sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
+            loading="lazy"
             className="h-full w-full object-cover"
           />
         </div>
@@ -39,6 +38,7 @@ export default function Page() {
             width={482}
             height={414}
             sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
+            loading="lazy"
             className="h-full w-full object-cover"
           />
         </div>
@@ -49,6 +49,7 @@ export default function Page() {
             width={1024}
             height={1024}
             sizes="(min-width: 768px) calc(50vw - 124px), calc(100vw - 148px)"
+            loading="lazy"
             className="h-full w-full object-cover"
           />
         </div>
